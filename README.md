@@ -1,14 +1,118 @@
-# -Hyperparameter-Optimization-for-Fashion-MNIST-using-TensorFlow
+# 🧠 Hyperparameter Optimization for Fashion-MNIST using TensorFlow - Fine-Tuning Deep Learning Performance
 
-This repository demonstrates the power of hyperparameter tuning in training deep learning models, focusing on the **Fashion MNIST dataset**. By exploring key hyperparameters such as learning rates, optimizers, and layer configurations, this notebook achieves efficient model training and evaluation.
+[![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00.svg)](https://www.tensorflow.org/)
+[![Keras](https://img.shields.io/badge/Keras-3.x-D00000.svg)](https://keras.io/)
+[![NumPy](https://img.shields.io/badge/NumPy-latest-013243.svg)](https://numpy.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626.svg)](https://jupyter.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Key Features
-- **Data Preprocessing**: Cleaned and normalized the Fashion MNIST dataset for optimal model performance.
-- **Deep Learning Models**: Built and trained convolutional neural networks (CNNs) using TensorFlow and Keras.
-- **Hyperparameter Tuning**: Experimented with learning rates, batch sizes, optimizers, and model architectures.
-- **Visualization**: Plots of loss, accuracy, and other metrics for insights into training dynamics.
+**Hyperparameter Optimization for Fashion-MNIST using TensorFlow** demonstrates the power of systematic hyperparameter tuning in deep learning. Built with TensorFlow and Keras, the project trains flexible feedforward neural networks on the Fashion-MNIST dataset, benchmarks multiple optimizers, and runs a grid search over key hyperparameters — concluding that the original architecture with a 0.5 dropout rate delivers the best generalization.
 
-## Technologies Used
-- **TensorFlow & Keras**: For building and training deep learning models.
-- **Pandas & NumPy**: For data manipulation and analysis.
-- **Matplotlib & Seaborn**: For visualizing model performance.
+---
+
+## ✨ Key Features
+
+### 🎯 1. Data Preprocessing
+- Loads Fashion-MNIST, verifies there are no null values, and splits the data into train/test sets.
+- Checks the class distribution (balanced — no sampling needed) and normalizes pixel values to the range [0, 1].
+- Visualizes one sample image per class for inspection.
+
+### ⚡ 2. Flexible Neural Network
+- Feedforward architecture with configurable hidden layers, layer sizes, and dropout.
+- Implements a backpropagation training loop that supports multiple optimizers.
+
+### 🔍 3. Optimizer Benchmarking
+- Trains the same network with different optimizers (Adam, SGD, and others) and records loss/accuracy.
+- **Adam** yields the best results: ~0.9371 training and ~0.9021 validation accuracy.
+
+### 📊 4. Grid-Search Hyperparameter Tuning
+- Searches over epochs, hidden layers, layer size, weight decay, learning rate, batch size, activation, dropout rate, and L1/L2 regularization strengths.
+- Re-trains the best configuration on the full dataset for maximum generalization.
+
+### 🧪 5. Model Evaluation
+- Per-optimizer accuracy summaries, a classification report, and a confusion matrix.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+graph TD
+    A[Fashion-MNIST Dataset] --> B[Inspect & Normalize Data]
+    B --> C[Visualize Class Samples]
+    C --> D[Flexible Feedforward NN]
+    D --> E[Train with Multiple Optimizers]
+    E --> F[Select Best Optimizer - Adam]
+    F --> G[Grid-Search Hyperparameters]
+    G --> H[Train Best Model on Full Dataset]
+    H --> I[Evaluation - Accuracy & Confusion Matrix]
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend / Core
+- **Language**: Python
+- **Deep Learning**: TensorFlow & Keras (`layers`, `models`, `optimizers`, `regularizers`, `Dropout`, `BatchNormalization`)
+
+### Data & Processing
+- **Data Manipulation**: NumPy, Pandas
+- **Visualization**: Matplotlib, Seaborn
+- **Notebook Environment**: Jupyter Notebook
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- **Python 3.x** with `pip`
+- **Jupyter Notebook**
+
+### 1. Repository Setup
+```bash
+git clone https://github.com/MarwanAbdellah/-Hyperparameter-Optimization-for-Fashion-MNIST-using-TensorFlow.git
+cd -Hyperparameter-Optimization-for-Fashion-MNIST-using-TensorFlow
+```
+
+### 2. Install Dependencies
+```bash
+pip install tensorflow numpy pandas matplotlib seaborn jupyter
+```
+
+### 3. Run
+Open and run the notebook:
+```bash
+jupyter notebook Hyperparameter_Optimization_for_Fashion_MNIST_using_TensorFlow.ipynb
+```
+
+---
+
+## 🧪 Testing & Verification
+
+No automated test suite is included. Verify the results by running all notebook cells and confirming the per-optimizer accuracy comparison, the grid-search outcome, the classification report, and the confusion matrix match the expected findings (Adam best, 0.5-dropout model most reliable).
+
+---
+
+## 📁 Project Structure
+
+```text
+-Hyperparameter-Optimization-for-Fashion-MNIST-using-TensorFlow/
+├── Hyperparameter_Optimization_for_Fashion_MNIST_using_TensorFlow.ipynb   # Training & tuning notebook
+└── README.md                                                               # Project documentation
+```
+
+---
+
+## 👤 Author
+
+**Marwan Abdellah**
+- **GitHub**: [@MarwanAbdellah](https://github.com/MarwanAbdellah)
+- **LinkedIn**: [Marwan Abdellah](https://www.linkedin.com/in/marwan-abdellah/)
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
