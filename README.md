@@ -24,7 +24,8 @@
 
 ### 🔍 3. Optimizer Benchmarking
 - Trains the same network with different optimizers (Adam, SGD, and others) and records loss/accuracy.
-- **Adam** yields the best results: ~0.9371 training and ~0.9021 validation accuracy.
+- Every optimizer starts from a new model with the same starting weights.
+- **Adam** yields the best results: 0.909 validation accuracy and **0.901 test accuracy**.
 
 ### 📊 4. Grid-Search Hyperparameter Tuning
 - Searches over epochs, hidden layers, layer size, weight decay, learning rate, batch size, activation, dropout rate, and L1/L2 regularization strengths.
@@ -86,6 +87,22 @@ Open and run the notebook:
 ```bash
 jupyter notebook Hyperparameter_Optimization_for_Fashion_MNIST_using_TensorFlow.ipynb
 ```
+
+---
+
+## 📏 Results
+
+Validation accuracy after 10 epochs, for the same network with each optimizer:
+
+| Optimizer | Validation accuracy |
+|---|---|
+| **Adam** | **0.909** |
+| RMSprop | 0.897 |
+| SGD with Nesterov momentum | 0.893 |
+| SGD with momentum | 0.888 |
+| SGD | 0.813 |
+
+The Adam model scores **0.901 accuracy and 0.90 macro F1** on the 10,000 test images. The weakest class is shirt, with an F1 of 0.69.
 
 ---
 
